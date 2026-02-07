@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\RoomStatus;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Room extends Model
 {
@@ -35,5 +36,15 @@ class Room extends Model
     public function addedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'added_by_id');
+    }
+
+    public function priceChanged(): HasMany
+    {
+        return $this->hasMany(RoomPriceChangeLog::class, 'for_room');
+    }
+
+    public function StatusChanged(): HasMany
+    {
+        return $this->hasMany(RoomStatusChangeLog::class, 'for_room');
     }
 }
