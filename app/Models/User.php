@@ -120,4 +120,22 @@ class User extends Authenticatable
     {
         return $this->hasMany(RoomSwapRecord::class, 'swapped_by');
     }
+
+    //Bank Account
+    public function addedBankAccounts(): HasMany
+    {
+        return $this->hasMany(BankAccount::class, 'added_by');
+    }
+
+    //Booking Billing
+    public function addedBookingBillings(): HasMany
+    {
+        return $this->hasMany(BookingBilling::class, 'added_by');
+    }
+
+    // Booking Payment
+    public function addedPayment(): HasMany
+    {
+        return $this->hasMany(BookingPayment::class, 'added_by');
+    }
 }

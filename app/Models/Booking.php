@@ -43,4 +43,10 @@ class Booking extends Model
     {
         return $this->hasMany(RoomSwapRecord::class, 'booking');
     }
+
+    // Booking billing
+    public function bookingBilling(): HasMany
+    {
+        return $this->hasMany(BookingBilling::class, 'booking');
+    }
 }
