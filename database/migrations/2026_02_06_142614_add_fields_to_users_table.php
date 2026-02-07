@@ -15,7 +15,9 @@ return new class extends Migration
             $table->string('first_name');
             $table->string('last_name')->after('first_name');
             $table->string('phone_number')->nullable();
-            $table->foreignId('added_by')->nullable()->constrained('users')
+            $table->foreignId('added_by')
+                ->nullable()
+                ->constrained('users')
                 ->nullOnDelete();
             $table->boolean('is_system_active')->default(false);
         });

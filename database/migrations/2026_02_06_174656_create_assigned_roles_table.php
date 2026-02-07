@@ -26,7 +26,7 @@ return new class extends Migration
                 ->constrained('users')
                 ->cascadeOnDelete();
 
-            $table->boolean('isActive');
+            $table->boolean('isActive')->default(true);
 
             $table->timestamps();
         });

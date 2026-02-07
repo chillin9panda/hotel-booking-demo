@@ -15,7 +15,7 @@ return new class extends Migration
         Schema::create('room_status_change_logs', function (Blueprint $table) {
             $table->id();
             $table->string('reason');
-            $table->enum('from', array_column(RoomStatus::cases(), 'value'));
+            $table->enum('from', array_column(RoomStatus::cases(), 'value'))->nullable();
             $table->enum('to', array_column(RoomStatus::cases(), 'value'));
             $table->foreignId('changed_by')
                 ->constrained('users')

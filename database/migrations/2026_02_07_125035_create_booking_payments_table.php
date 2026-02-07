@@ -19,11 +19,11 @@ return new class extends Migration
                 ->cascadeOnDelete();
             $table->enum('method', array_column(PaymentMethod::cases(), 'value'));
             $table->double('amount');
-            $table->boolean('is_complete');
             $table->foreignId('account')
+                ->nullable()
                 ->constrained('bank_accounts')
                 ->cascadeOnDelete();
-            $table->string('transaction_id');
+            $table->string('transaction_id')->nullable();
             $table->foreignId('added_by')
                 ->constrained('users')
                 ->cascadeOnDelete();

@@ -21,9 +21,9 @@ return new class extends Migration
                 ->constrained('rooms')
                 ->cascadeOnDelete();
             $table->date('check_in_date');
-            $table->date('check_out_date');
+            $table->date('check_out_date')->nullable();
             $table->unsignedTinyInteger('adults');
-            $table->unsignedTinyInteger('children');
+            $table->unsignedTinyInteger('children')->default(0);
             $table->enum('status', array_column(BookingStatus::cases(), 'value'));
             $table->foreignId('created_by')
                 ->constrained('users')

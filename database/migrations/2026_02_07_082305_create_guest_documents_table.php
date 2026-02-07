@@ -17,7 +17,7 @@ return new class extends Migration
                 ->constrained('guests')
                 ->cascadeOnDelete();
             $table->string('name');
-            $table->string('path');
+            $table->string('path')->nullable();
             $table->foreignId('added_by')
                 ->constrained('users')
                 ->cascadeOnDelete();

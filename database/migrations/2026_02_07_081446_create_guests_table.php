@@ -16,8 +16,8 @@ return new class extends Migration
             $table->string('first_name');
             $table->string('last_name');
             $table->string('phone_number');
-            $table->string('email');
-            $table->string('id_number');
+            $table->string('email')->nullable();
+            $table->string('id_number')->nullable();
             $table->foreignId('added_by')
                 ->constrained('users')
                 ->cascadeOnDelete();
