@@ -23,10 +23,11 @@ return new class extends Migration
                 ->cascadeOnDelete();
 
             $table->foreignId('assigned_by_id')
+                ->nullable()
                 ->constrained('users')
                 ->cascadeOnDelete();
 
-            $table->boolean('isActive')->default(true);
+            $table->boolean('is_active')->default(true);
 
             $table->timestamps();
         });

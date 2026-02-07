@@ -11,13 +11,13 @@ class AssignedRoles extends Model
         'user_id',
         'role_id',
         'assigned_by_id',
-        'is_deleted'
+        'is_active'
     ];
 
     protected function casts(): array
     {
         return [
-            'is_deleted' => 'boolean',
+            'is_active' => 'boolean',
             'created_at' => 'datetime',
             'updated_at' => 'datetime',
         ];
