@@ -59,12 +59,12 @@ class User extends Authenticatable
     //Self referencing fk
     public function addedBy(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'addedBy');
+        return $this->belongsTo(User::class, 'added_by');
     }
 
     public function addedUsers(): HasMany
     {
-        return $this->hasMany(User::class, 'addedBy');
+        return $this->hasMany(User::class, 'added_by');
     }
 
     // Roles assigned to user
@@ -77,5 +77,11 @@ class User extends Authenticatable
     public function rolesAssignedByUser(): HasMany
     {
         return $this->hasMany(AssignedRoles::class, 'assigned_by_id');
+    }
+
+    // Room added
+    public function addedRooms(): HasMany
+    {
+        return $this->hasMany(Room::class, 'added_by_id');
     }
 }
