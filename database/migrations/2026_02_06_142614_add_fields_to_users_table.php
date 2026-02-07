@@ -18,7 +18,7 @@ return new class extends Migration
             $table->foreignId('added_by')
                 ->nullable()
                 ->constrained('users')
-                ->nullOnDelete();
+                ->nullOnDelete()->nullable;
             $table->boolean('is_system_active')->default(false);
         });
     }
