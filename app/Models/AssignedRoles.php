@@ -30,7 +30,7 @@ class AssignedRoles extends Model
 
     public function role(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'role_id');
+        return $this->belongsTo(Role::class, 'role_id');
     }
 
     public function assignedBy(): BelongsTo

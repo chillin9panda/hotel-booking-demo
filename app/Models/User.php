@@ -96,4 +96,28 @@ class User extends Authenticatable
     {
         return $this->hasMany(RoomStatusChangeLog::class, 'changed_by');
     }
+
+    // Guests
+    public function addedGuests(): HasMany
+    {
+        return $this->hasMany(Guest::class, 'added_by');
+    }
+
+    // Guest Docs
+    public function addedGuestDocuments(): HasMany
+    {
+        return $this->hasMany(GuestDocument::class, 'added_by');
+    }
+
+    //Booking
+    public function createdBookings(): HasMany
+    {
+        return $this->hasMany(Booking::class, 'created_by');
+    }
+
+    // Swap room
+    public function swappedRoom(): HasMany
+    {
+        return $this->hasMany(RoomSwapRecord::class, 'swapped_by');
+    }
 }

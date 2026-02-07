@@ -47,4 +47,15 @@ class Room extends Model
     {
         return $this->hasMany(RoomStatusChangeLog::class, 'for_room');
     }
+
+    //Room swap
+    public function swapFrom(): HasMany
+    {
+        return $this->hasMany(RoomSwapRecord::class, 'from');
+    }
+
+    public function swapTo(): HasMany
+    {
+        return $this->hasMany(RoomSwapRecord::class, 'to');
+    }
 }
