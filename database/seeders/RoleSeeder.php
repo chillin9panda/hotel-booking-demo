@@ -13,9 +13,10 @@ class RoleSeeder extends Seeder
     public function run(): void
     {
         $roles = [
+            'Super Admin', // System Admin
+            'Sub Admin', // System Sub Admin
             'CEO',
-            'Super Admin',
-            'Admin',
+            'Admin', // Hotel Admin
             'Manager',
             'Receptionist',
             'Cashier'

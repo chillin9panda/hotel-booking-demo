@@ -11,7 +11,8 @@ class AssignedRoles extends Model
         'user_id',
         'role_id',
         'assigned_by_id',
-        'is_active'
+        'is_active',
+        'hotel_id'
     ];
 
     protected function casts(): array
@@ -31,6 +32,11 @@ class AssignedRoles extends Model
     public function role(): BelongsTo
     {
         return $this->belongsTo(Role::class, 'role_id');
+    }
+
+    public function hotel(): BelongsTo
+    {
+        return $this->belongsTo(Hotel::class, 'hotel_id');
     }
 
     public function assignedBy(): BelongsTo

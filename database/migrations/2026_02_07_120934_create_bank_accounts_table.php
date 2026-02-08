@@ -17,6 +17,9 @@ return new class extends Migration
             $table->string('bank_name');
             $table->string('account_number');
             $table->boolean('is_deleted')->default(false);
+            $table->foreignId('hotel_id')
+                ->constrained('hotels')
+                ->cascadeOnDelete();
             $table->foreignId('added_by')
                 ->constrained('users')
                 ->cascadeOnDelete();

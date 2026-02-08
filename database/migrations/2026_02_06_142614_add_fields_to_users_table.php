@@ -18,8 +18,12 @@ return new class extends Migration
             $table->foreignId('added_by')
                 ->nullable()
                 ->constrained('users')
-                ->nullOnDelete()->nullable;
+                ->nullOnDelete();
             $table->boolean('is_system_active')->default(false);
+            $table->foreignId('hotel_id')
+                ->nullable()
+                ->constrained('hotels')
+                ->cascadeOnDelete();
         });
     }
 
@@ -29,12 +33,16 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
+            $table->dropForeign(['added_by']);
+            $table->dropForeign(['hotel_id']);
+
             $table->dropColumn([
                 'first_name',
                 'last_name',
                 'phone_number',
                 'added_by',
-                'is_system_active'
+                'is_system_active',
+                'hotel_id'
             ]);
         });
     }

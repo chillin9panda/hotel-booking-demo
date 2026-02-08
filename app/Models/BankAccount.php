@@ -13,7 +13,8 @@ class BankAccount extends Model
         'bank_name',
         'account_number',
         'is_deleted',
-        'added_by'
+        'added_by',
+        'hotel_id'
     ];
 
     protected function casts(): array
@@ -29,6 +30,11 @@ class BankAccount extends Model
     public function addedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'added_by');
+    }
+
+    public function hotel(): BelongsTo
+    {
+        return $this->belongsTo(Hotel::class, 'hotel_id');
     }
 
     // Booking Payment

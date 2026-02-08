@@ -18,6 +18,7 @@ class Booking extends Model
         'children',
         'status',
         'created_by',
+        'hotel_id'
     ];
 
     protected function casts(): array
@@ -36,6 +37,11 @@ class Booking extends Model
     public function createdBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function hotel(): BelongsTo
+    {
+        return $this->belongsTo(Hotel::class, 'hotel_id');
     }
 
     // Swap room

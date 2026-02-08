@@ -15,6 +15,9 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->boolean('is_deleted')->default(false);
+            $table->foreignId('hotel_id')
+                ->constrained('hotels')
+                ->cascadeOnDelete();
             $table->timestamps();
         });
     }

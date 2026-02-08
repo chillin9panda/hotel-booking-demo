@@ -27,6 +27,11 @@ return new class extends Migration
                 ->constrained('users')
                 ->cascadeOnDelete();
 
+            $table->foreignId('hotel_id')
+                ->nullable()
+                ->constrained('hotels')
+                ->cascadeOnDelete();
+
             $table->boolean('is_active')->default(true);
 
             $table->timestamps();

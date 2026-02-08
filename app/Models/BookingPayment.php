@@ -16,6 +16,7 @@ class BookingPayment extends Model
         'is_complete',
         'transaction_id',
         'added_by',  // fk
+        'hotel_id'
     ];
 
     protected function casts(): array
@@ -42,5 +43,10 @@ class BookingPayment extends Model
     public function billing(): BelongsTo
     {
         return $this->belongsTo(BookingBilling::class, 'billing');
+    }
+
+    public function hotel(): BelongsTo
+    {
+        return $this->belongsTo(Hotel::class, 'hotel_id');
     }
 }

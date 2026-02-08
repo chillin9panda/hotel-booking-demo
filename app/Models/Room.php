@@ -14,7 +14,8 @@ class Room extends Model
         'status',
         'price',
         'type_id',
-        'added_by_id'
+        'added_by_id',
+        'hotel_id',
     ];
 
     protected function casts(): array
@@ -36,6 +37,11 @@ class Room extends Model
     public function addedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'added_by_id');
+    }
+
+    public function hotel(): BelongsTo
+    {
+        return $this->belongsTo(Hotel::class, 'hotel_id');
     }
 
     public function priceChanged(): HasMany

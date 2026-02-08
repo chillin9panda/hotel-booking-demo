@@ -16,7 +16,8 @@ class BookingBilling extends Model
         'pending_amount',
         'paid_amount',
         'status',
-        'added_by'
+        'added_by',
+        'hotel_id'
     ];
 
     protected function casts(): array
@@ -39,6 +40,11 @@ class BookingBilling extends Model
     public function booking(): BelongsTo
     {
         return $this->belongsTo(Booking::class, 'booking');
+    }
+
+    public function hotel(): BelongsTo
+    {
+        return $this->belongsTo(Hotel::class, 'hotel_id');
     }
 
     // Booking payment

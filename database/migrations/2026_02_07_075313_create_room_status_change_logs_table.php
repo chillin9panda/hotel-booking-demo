@@ -23,6 +23,9 @@ return new class extends Migration
             $table->foreignId('for_room')
                 ->constrained('rooms')
                 ->cascadeOnDelete();
+            $table->foreignId('hotel_id')
+                ->constrained('hotels')
+                ->cascadeOnDelete();
             $table->timestamps();
         });
     }

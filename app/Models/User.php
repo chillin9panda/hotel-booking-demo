@@ -26,7 +26,8 @@ class User extends Authenticatable
         'last_name',
         'phone_number',
         'added_by',
-        'is_system_active'
+        'is_system_active',
+        'hotel_id'
     ];
 
     /**
@@ -55,13 +56,17 @@ class User extends Authenticatable
         ];
     }
 
-
-    //Self referencing fk
     public function addedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'added_by');
     }
 
+    public function hotel(): BelongsTo
+    {
+        return $this->belongsTo(Hotel::class, 'hotel_id');
+    }
+
+    //Self referencing fk
     public function addedUsers(): HasMany
     {
         return $this->hasMany(User::class, 'added_by');
@@ -137,5 +142,23 @@ class User extends Authenticatable
     public function addedPayment(): HasMany
     {
         return $this->hasMany(BookingPayment::class, 'added_by');
+    }
+
+    //Hotel
+    public function addedHotels(): HasMany
+    {
+        return $this->hasMany(Hotel::class, 'created_by');
+    }
+
+    //Hotel subscription
+    public function addedHotelSubscription(): HasMany
+    {
+        return $this->hasMany(HotelSubscription::class, 'created_by');
+    }
+
+    //Approved Subscription Invoice
+    public function approvedHotelInvoice(): HasMany
+    {
+        return $this->hasMany(HotelInvoice::class, 'approved_by');
     }
 }

@@ -12,6 +12,7 @@ class GuestDocument extends Model
         'name',
         'path',
         'added_by',
+        'hotel_id'
     ];
 
     protected function casts(): array
@@ -25,5 +26,10 @@ class GuestDocument extends Model
     public function addedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'added_by');
+    }
+
+    public function hotel(): BelongsTo
+    {
+        return $this->belongsTo(Hotel::class, 'hotel_id');
     }
 }

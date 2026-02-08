@@ -12,7 +12,8 @@ class RoomSwapRecord extends Model
         'from',
         'to',
         'swapped_by',
-        'booking'
+        'booking',
+        'hotel_id'
     ];
 
     protected function casts(): array
@@ -41,5 +42,10 @@ class RoomSwapRecord extends Model
     public function booking(): BelongsTo
     {
         return $this->belongsTo(Booking::class, 'booking');
+    }
+
+    public function hotel(): BelongsTo
+    {
+        return $this->belongsTo(Hotel::class, 'hotel_id');
     }
 }

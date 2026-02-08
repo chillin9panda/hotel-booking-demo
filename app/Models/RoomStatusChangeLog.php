@@ -13,7 +13,8 @@ class RoomStatusChangeLog extends Model
         'from',
         'to',
         'changed_by',
-        'for_room'
+        'for_room',
+        'hotel_id'
     ];
 
     protected function casts(): array
@@ -34,5 +35,10 @@ class RoomStatusChangeLog extends Model
     public function forRoom(): BelongsTo
     {
         return $this->belongsTo(Room::class, 'for_room');
+    }
+
+    public function hotel(): BelongsTo
+    {
+        return $this->belongsTo(Hotel::class, 'hotel_id');
     }
 }
