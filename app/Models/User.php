@@ -167,4 +167,14 @@ class User extends Authenticatable
     {
         return $this->hasMany(HotelInvoice::class, 'approved_by');
     }
+
+    public function hasRole($roles)
+    {
+        $roles = is_array($roles) ? $roles : [$roles];
+
+        return $this->activeRoles()
+            ->whereHas('role', function ($query) use ($roles) {
+                $query->whereIn('name', $roles);
+            })->exists();
+    }
 }

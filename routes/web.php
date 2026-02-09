@@ -4,14 +4,22 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+//Default dashboard
+/* Route::get('/dashboard', function () { */
+/*     return view('dashboard'); */
+/* })->middleware(['auth', 'verified'])->name('dashboard'); */
+/**/
 
 Route::middleware('auth')->group(function () {
     //  System Level - ONLY Super and Sub Admins
     Route::middleware('role:Super Admin,Sub Admin')->prefix('system')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'system'])->name('system.dashboard');
+        Route::get('/hotels', function () {
+            return view('system.hotels');
+        })->name('system.hotels');
+        Route::get('/users', function () {
+            return view('system.users');
+        })->name('system.users');
     });
 
     //  Front Desk - ONLY Receptionists and Cashiers
