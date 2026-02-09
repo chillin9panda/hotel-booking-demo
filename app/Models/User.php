@@ -78,7 +78,7 @@ class User extends Authenticatable
         return $this->hasMany(AssignedRoles::class, 'user_id');
     }
 
-    public function activeRoles()
+    public function activeRoles(): hasMany
     {
         return $this->hasMany(AssignedRoles::class, 'user_id')
             ->where('is_active', true);

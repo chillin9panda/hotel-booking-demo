@@ -21,7 +21,7 @@ class AssignedRolesSeeder extends Seeder
             'user_id' => $superUser->id,
             'role_id' => $superRole->id,
             'assigned_by_id' => null,
-            'is_active' => false
+            'is_active' => true
         ]);
     }
 }

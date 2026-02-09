@@ -27,13 +27,7 @@ class AuthenticatedSessionController extends Controller
     {
         $request->authenticate();
 
-        $request->session()->regenerate();
-
         $user = $request->user();
-
-        $activeRoles = $user->activeRoles()->with('role')->get();
-        $roleNames = $activeRoles->pluck('role.name')->toArray();
-        $roleCount = count($roleNames);
 
         if (!$user->is_system_active) {
             Auth::logout();
@@ -43,7 +37,13 @@ class AuthenticatedSessionController extends Controller
             ]);
         }
 
-        $isSystemStaff = !empty(array_intersect($roleNames, ['Super Admin', 'Sub Admin']));
+        $activeRoles = $user->activeRoles()->with('role')->get();
+        $roleNames = $activeRoles->pluck('role.name')->toArray();
+        $roleCount = count($roleNames);
+
+        $isSystemStaff = $activeRoles->contains(function ($assignedRole) {
+            return in_array($assignedRole->role->name, ['Super Admin', 'Sub Admin']);
+        });
 
         if (!$isSystemStaff && is_null($user->hotel_id)) {
             Auth::logout();
@@ -55,6 +55,8 @@ class AuthenticatedSessionController extends Controller
         if (Hash::check(env('DEFAULT_USER_PASSWORD'), $user->password)) {
             return redirect()->route('password.change');
         }
+
+        $request->session()->regenerate();
 
         if ($roleCount >= 1 && $roleCount <= 2) {
             $frontDeskRoles = ['Receptionist', 'Cashier'];

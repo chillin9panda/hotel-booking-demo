@@ -30,10 +30,6 @@ Route::middleware('auth')->group(function () {
     // Role Selection (For users with multiple conflicting roles)
     Route::get('/select-role', [DashboardController::class, 'roleSelection'])->name('role.selection');
 
-    // Forced Password Change
-    Route::get('/change-password', [DashboardController::class, 'showChangePassword'])
-        ->name('password.change');
-
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
