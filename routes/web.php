@@ -9,27 +9,35 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
-    // System Level (Super & Sub Admins)
-    Route::get('/system/dashboard', [DashboardController::class, 'system'])->name('system.dashboard');
+    //  System Level - ONLY Super and Sub Admins
+    Route::middleware('role:Super Admin,Sub Admin')->prefix('system')->group(function () {
+        Route::get('/dashboard', [DashboardController::class, 'system'])->name('system.dashboard');
+    });
 
-    // Front Desk (Receptionist & Cashier)
-    Route::get('/front-desk/dashboard', [DashboardController::class, 'frontDesk'])
-        ->name('front-desk.dashboard');
+    //  Front Desk - ONLY Receptionists and Cashiers
+    Route::middleware('role:Receptionist,Cashier')->prefix('front-desk')->group(function () {
+        Route::get('/dashboard', [DashboardController::class, 'frontDesk'])->name('front-desk.dashboard');
+    });
 
-    // Management (Manager)
-    Route::get('/management/dashboard', [DashboardController::class, 'management'])
-        ->name('management.dashboard');
+    //  Management - ONLY Managers
+    Route::middleware('role:Manager')->prefix('management')->group(function () {
+        Route::get('/dashboard', [DashboardController::class, 'management'])->name('management.dashboard');
+    });
 
-    // Administration (Admin Role)
-    Route::get('/admin/dashboard', [DashboardController::class, 'admin'])
-        ->name('administration.dashboard');
+    // Administration - ONLY Admin Role
+    Route::middleware('role:Admin')->prefix('administration')->group(function () {
+        Route::get('/dashboard', [DashboardController::class, 'admin'])->name('administration.dashboard');
+    });
 
-    // CEO
-    Route::get('/ceo/dashboard', [DashboardController::class, 'ceo'])->name('ceo.dashboard');
+    // CEO - ONLY CEO
+    Route::middleware('role:CEO')->prefix('ceo')->group(function () {
+        Route::get('/dashboard', [DashboardController::class, 'ceo'])->name('ceo.dashboard');
+    });
 
-    // Role Selection (For users with multiple conflicting roles)
+    // 6. Role Selection (No role middleware needed as it's the gateway)
     Route::get('/select-role', [DashboardController::class, 'roleSelection'])->name('role.selection');
 
+    //Profile
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');

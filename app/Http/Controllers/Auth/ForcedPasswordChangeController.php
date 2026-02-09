@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password;
 
@@ -48,6 +49,10 @@ class ForcedPasswordChangeController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
-        return redirect()->route('dashboard')->with('status', 'Password updated successfully!');
+
+        Auth::logout();
+        return redirect()->route('login')->withErrors([
+            'email' => 'Password updated successfully!',
+        ]);
     }
 }
