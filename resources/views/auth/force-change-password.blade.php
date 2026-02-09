@@ -28,7 +28,7 @@
                 </div>
             @endif
 
-                    <form method="POST" action="{{ route('password.update.forced') }} >
+                    <form method="POST" action="{{ route('password.update.forced') }}">
                         @csrf
                         @method('PUT')
 
