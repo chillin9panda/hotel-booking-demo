@@ -15,7 +15,7 @@ return new class extends Migration
         Schema::create('hotels', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('slug')->nullable();
+            $table->string('slug')->nullable(); // url firendly hotel name
             $table->string('address');
             $table->string('email')->nullable();
             $table->string('phone_number');

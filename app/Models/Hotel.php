@@ -18,7 +18,7 @@ class Hotel extends Model
         'time_zone',
         'logo_url',
         'status',
-        'created_by'
+        'added_by'
     ];
 
     protected function casts(): array
@@ -30,9 +30,9 @@ class Hotel extends Model
         ];
     }
 
-    public function createdBy(): BelongsTo
+    public function addedBy(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'created_by');
+        return $this->belongsTo(User::class, 'added_by');
     }
 
     //Hotel subscription

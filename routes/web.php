@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\HotelController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,9 +15,24 @@ Route::middleware('auth')->group(function () {
     //  System Level - ONLY Super and Sub Admins
     Route::middleware('role:Super Admin,Sub Admin')->prefix('system')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'system'])->name('system.dashboard');
+
+        // Hotels
         Route::get('/hotels', function () {
             return view('system.hotels');
         })->name('system.hotels');
+        Route::get('/hotels', [HotelController::class, 'index'])
+            ->name('system.hotels');
+        Route::get('/hotels/create', function () {
+            return view('system.hotels-create');
+        })->name('system.hotels.create');
+        Route::get('/hotel', [HotelController::class, 'show'])
+            ->name('system.hotel.show');
+        Route::get('/system/hotels/create', [HotelController::class, 'create'])
+            ->name('system.hotels.create');
+        Route::post('/system/hotels/store', [HotelController::class, 'store'])
+            ->name('system.hotels.store');
+
+        // Users
         Route::get('/users', function () {
             return view('system.users');
         })->name('system.users');
