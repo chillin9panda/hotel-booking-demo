@@ -25,6 +25,24 @@
                     </x-nav-link>
                 @endif
 
+                @if(auth()->user()->hasRole(['Manager']))
+                    <x-nav-link
+                        :href="route('management.dashboard')"
+                        :active="request()->routeIs('management.dashboard')">
+                        {{ __('Dashboard') }}
+                    </x-nav-link>
+                    <x-nav-link
+                        :href="route('management.bookings')"
+                        :active="request()->routeIs('management.bookings')">
+                        {{ __('Bookings') }}
+                    </x-nav-link>
+                    <x-nav-link
+                        :href="route('management.rooms')"
+                        :active="request()->routeIs('management.rooms')">
+                        {{ __('Rooms') }}
+                    </x-nav-link>
+                @endif
+
                 </div>
             </div>
 

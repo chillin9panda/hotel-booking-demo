@@ -3,6 +3,8 @@
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HotelController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RoomController;
+use App\Http\Controllers\RoomTypeController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -56,6 +58,25 @@ Route::middleware('auth')->group(function () {
     //  Management - ONLY Managers
     Route::middleware('role:Manager')->prefix('management')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'management'])->name('management.dashboard');
+
+        // Bookings
+        Route::get('/bookings', function () {
+            return view('management.bookings');
+        })->name('management.bookings');
+
+        // Rooms
+        Route::get('/rooms', [RoomController::class, 'index'])
+            ->name('management.rooms');
+        Route::get('/rooms/create', [RoomController::class, 'create'])
+            ->name('management.rooms-create');
+        Route::get('/room', [RoomController::class, 'show'])
+            ->name('management.room.show');
+        Route::post('/rooms', [RoomController::class, 'store'])
+            ->name('management.rooms.store');
+
+        //Room type
+        Route::post('/room-types', [RoomTypeController::class, 'storeType'])
+            ->name('management.room-types.store');
     });
 
     // Administration - ONLY Admin Role

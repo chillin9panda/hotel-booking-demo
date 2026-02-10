@@ -29,7 +29,7 @@ class Room extends Model
     }
 
 
-    public function type(): BelongsTo
+    public function roomType(): BelongsTo
     {
         return $this->belongsTo(RoomType::class, 'type_id');
     }

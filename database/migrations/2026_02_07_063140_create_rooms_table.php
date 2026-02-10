@@ -18,6 +18,7 @@ return new class extends Migration
             $table->enum('status', array_column(RoomStatus::cases(), 'value'));
             $table->double('price');
             $table->foreignId('type_id')
+                ->nullable()
                 ->constrained('room_types')
                 ->cascadeOnDelete();
             $table->foreignId('added_by_id')
