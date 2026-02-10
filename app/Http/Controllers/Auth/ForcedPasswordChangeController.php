@@ -52,7 +52,7 @@ class ForcedPasswordChangeController extends Controller
 
         Auth::logout();
         return redirect()->route('login')->withErrors([
-            'email' => 'Password updated successfully!',
+            'email' => 'Password updated successfully! Login in again.',
         ]);
     }
 }
