@@ -42,6 +42,10 @@ Route::middleware('auth')->group(function () {
             ->name('system.users.store');
         Route::get('/user', [UserController::class, 'show'])
             ->name('system.users.show');
+        Route::post('/user/role/toggle', [UserController::class, 'toggleRoleStatus'])
+            ->name('system.user.role.toggle');
+        Route::post('/user/role/assign-bulk', [UserController::class, 'assignRoles'])
+            ->name('system.user.role.assign-bulk');
     });
 
     //  Front Desk - ONLY Receptionists and Cashiers

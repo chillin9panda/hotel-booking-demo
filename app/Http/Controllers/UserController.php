@@ -76,6 +76,50 @@ class UserController extends Controller
             'assignedRoles.hotel'
         ])->findOrFail($id);
 
-        return view('system.user-details', compact('user'));
+        $currentRoleIds = $user->assignedRoles->pluck('role_id')->toArray();
+        $availableRolesQuery = Role::whereNotIn('id', $currentRoleIds)
+            ->where('is_deleted', false);
+
+        if (!$user->hotel_id) {
+            $availableRolesQuery->whereIn('name', ['Super Admin', 'Sub Admin']);
+        } else {
+            $availableRolesQuery->whereNotIn('name', ['Super Admin', 'Sub Admin']);
+        }
+        $availableRoles = $availableRolesQuery->get();
+
+        return view('system.user-details', compact('user', 'availableRoles'));
+    }
+
+    public function toggleRoleStatus(Request $request)
+    {
+        $assignment = AssignedRoles::findOrFail($request->assignment_id);
+
+        $assignment->update([
+            'is_active' => !$assignment->is_active
+        ]);
+
+        $status = $assignment->is_active ? 'activated' : 'deactivated';
+        return back()->with('success', "Role has been {$status}.");
+    }
+
+    public function assignRoles(Request $request)
+    {
+        $request->validate([
+            'user_id' => 'required|exists:users,id',
+            'role_ids' => 'required|array',
+            'role_ids.*' => 'exists:roles,id',
+        ]);
+
+        foreach ($request->role_ids as $roleId) {
+            AssignedRoles::create([
+                'user_id' => $request->user_id,
+                'role_id' => $roleId,
+                'assigned_by_id' => Auth::id(),
+                'is_active' => true,
+                'hotel_id' => User::find($request->user_id)->hotel_id,
+            ]);
+        }
+
+        return back()->with('success', 'Roles assigned successfully.');
     }
 }
