@@ -39,8 +39,8 @@ class HotelController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'address' => 'required|string|max:255',
-            'email' => 'email|max:255',
-            'phone_number' => 'required|string|max:20',
+            'email' => 'nullable|email|max:255',
+            'phone_number' => 'required|string|max:10',
             'status' => 'required|string|in:Active,Trial,Suspended',
         ]);
 
@@ -48,7 +48,7 @@ class HotelController extends Controller
             'name' => $validated['name'],
             'slug' => Str::slug($validated['name']),
             'address' => $validated['address'],
-            'email' => $validated['email'],
+            'email' => $validated['email'] ?? null,
             'phone_number' => $validated['phone_number'],
             'status' => $validated['status'],
             'added_by' => Auth::id(),
