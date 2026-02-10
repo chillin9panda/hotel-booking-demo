@@ -3,6 +3,7 @@
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HotelController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 //Default dashboard
@@ -33,9 +34,14 @@ Route::middleware('auth')->group(function () {
             ->name('system.hotels.store');
 
         // Users
-        Route::get('/users', function () {
-            return view('system.users');
-        })->name('system.users');
+        Route::get('/users', [UserController::class, 'index'])
+            ->name('system.users');
+        Route::get('/users/create', [UserController::class, 'create'])
+            ->name('system.users.create');
+        Route::post('/users/store', [UserController::class, 'store'])
+            ->name('system.users.store');
+        Route::get('/user', [UserController::class, 'show'])
+            ->name('system.users.show');
     });
 
     //  Front Desk - ONLY Receptionists and Cashiers

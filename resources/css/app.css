@@ -1,3 +1,16 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Make Tom Select match your Tailwind rounded-xl and focus rings */
+.ts-control {
+    @apply border-gray-300 rounded-xl px-4 py-3 text-sm transition-all !important;
+}
+
+.ts-wrapper.focus .ts-control {
+    @apply ring-2 ring-indigo-500 border-indigo-500 !important;
+}
+
+.ts-dropdown {
+    @apply rounded-xl shadow-lg border-gray-200 !important;
+}
