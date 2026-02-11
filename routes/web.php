@@ -78,6 +78,10 @@ Route::middleware('auth')->group(function () {
         Route::post('/rooms/{room}/update-status', [RoomController::class, 'updateStatus'])
             ->name('management.rooms.update-status');
 
+        // Users
+        Route::get('/management/user', [UserController::class, 'show'])
+            ->name('management.user-details');
+
         //Room type
         Route::post('/room-types', [RoomTypeController::class, 'storeType'])
             ->name('management.room-types.store');

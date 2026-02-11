@@ -27,7 +27,7 @@ class RoomStatusChangeLog extends Model
         ];
     }
 
-    public function changedBy(): BelongsTo
+    public function changer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'changed_by');
     }

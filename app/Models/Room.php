@@ -34,7 +34,7 @@ class Room extends Model
         return $this->belongsTo(RoomType::class, 'type_id');
     }
 
-    public function addedBy(): BelongsTo
+    public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'added_by_id');
     }
