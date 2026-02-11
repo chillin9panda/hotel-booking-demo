@@ -13,7 +13,7 @@ class RoomPriceChangeLog extends Model
         'to',
         'changed_by',
         'for_room',
-        'hotel_id'
+        'hotel_id',
     ];
 
     protected function casts(): array
@@ -21,7 +21,6 @@ class RoomPriceChangeLog extends Model
         return [
             'from' => 'double',
             'to' => 'double',
-            'is_deleted' => 'boolean',
             'created_at' => 'datetime',
             'updated_at' => 'datetime',
         ];

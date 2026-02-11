@@ -7,6 +7,8 @@ use App\Models\Room;
 use App\Models\RoomType;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class RoomController extends Controller
 {
@@ -48,15 +50,30 @@ class RoomController extends Controller
             'type_id'  => 'required|exists:room_types,id',
         ]);
 
-        Room::create([
-            'name'        => $validated['name'],
-            'status'      => $validated['status'],
-            'price'       => $validated['price'],
-            'type_id'     => $validated['type_id'],
-            'hotel_id'    => Auth::user()->hotel_id,
-            'added_by_id' => Auth::id(),
-        ]);
+        try {
+            return DB::transaction(function () use ($validated) {
 
-        return redirect()->route('management.rooms')->with('success', 'Room created successfully!');
+                $room = Room::create([
+                    'name'        => $validated['name'],
+                    'status'      => $validated['status'],
+                    'price'       => $validated['price'],
+                    'type_id'     => $validated['type_id'],
+                    'hotel_id'    => Auth::user()->hotel_id,
+                    'added_by_id' => Auth::id(),
+                ]);
+
+                RoomPriceChangeLogController::store($room, 0, $room->price, "Room creation");
+
+                RoomStatusChangeLogController::store($room, null, $room->status, "Room creation");
+
+                return redirect()->route(
+                    'management.rooms'
+                )->with('success', 'Room created successfully!');
+            });
+        } catch (\Exception $e) {
+            Log::error("Failed to create room: " . $e->getMessage());
+
+            return back()->withInput()->with('error', 'Something went wrong while saving the room.');
+        }
     }
 }
