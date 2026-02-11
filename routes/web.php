@@ -53,6 +53,21 @@ Route::middleware('auth')->group(function () {
     //  Front Desk - ONLY Receptionists and Cashiers
     Route::middleware('role:Receptionist,Cashier')->prefix('front-desk')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'frontDesk'])->name('front-desk.dashboard');
+
+        // Bookings
+        Route::get('/bookings', function () {
+            return view('front-desk.bookings');
+        })->name('front-desk.bookings');
+
+        // Rooms
+        Route::get('/rooms', function () {
+            return view('front-desk.rooms');
+        })->name('front-desk.rooms');
+
+        // Bookings
+        Route::get('/billings', function () {
+            return view('front-desk.billings');
+        })->name('front-desk.billings');
     });
 
     //  Management - ONLY Managers

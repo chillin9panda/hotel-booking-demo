@@ -43,6 +43,35 @@
                     </x-nav-link>
                 @endif
 
+                @if(auth()->user()->hasRole(['Cashier', 'Receptionist']))
+                    <x-nav-link
+                        :href="route('front-desk.dashboard')"
+                        :active="request()->routeIs('front-desk.dashboard')">
+                        {{ __('Dashboard') }}
+                    </x-nav-link>
+                @endif
+
+                @if(auth()->user()->hasRole(['Receptionist']))
+                    <x-nav-link
+                        :href="route('front-desk.bookings')"
+                        :active="request()->routeIs('front-desk.bookings')">
+                        {{ __('Bookings') }}
+                    </x-nav-link>
+                    <x-nav-link
+                        :href="route('front-desk.rooms')"
+                        :active="request()->routeIs('front-desk.rooms')">
+                        {{ __('Rooms') }}
+                    </x-nav-link>
+                @endif
+
+                @if(auth()->user()->hasRole(['Cashier', 'Receptionist']))
+                    <x-nav-link
+                        :href="route('front-desk.billings')"
+                        :active="request()->routeIs('front-desk.billings')">
+                        {{ __('Billings') }}
+                    </x-nav-link>
+                @endif
+
                 </div>
             </div>
 
@@ -108,8 +137,57 @@
                     {{ __('Users') }}
                 </x-responsive-nav-link>
             @endif
-        </div>
 
+                @if(auth()->user()->hasRole(['Manager']))
+
+                    <x-responsive-nav-link
+                        :href="route('management.dashboard')"
+                        :active="request()->routeIs('management.dashboard')">
+                        {{ __('Dashboard') }}
+                    </x-responsive-nav-link>
+
+                    <x-responsive-nav-link
+                        :href="route('management.bookings')"
+                        :active="request()->routeIs('management.bookings')">
+                        {{ __('Bookings') }}
+                    </x-responsive-nav-link>
+                    <x-responsive-nav-link
+                        :href="route('management.rooms')"
+                        :active="request()->routeIs('management.rooms')">
+                        {{ __('Rooms') }}
+                    </x-responsive-nav-link>
+                @endif
+
+                @if(auth()->user()->hasRole(['Cashier', 'Receptionist']))
+                    <x-responsive-nav-link
+                        :href="route('front-desk.dashboard')"
+                        :active="request()->routeIs('front-desk.dashboard')">
+                        {{ __('Dashboard') }}
+                    </x-responsive-nav-link>
+                @endif
+
+                @if(auth()->user()->hasRole(['Receptionist']))
+                    <x-responsive-nav-link
+                        :href="route('front-desk.bookings')"
+                        :active="request()->routeIs('front-desk.bookings')">
+                        {{ __('Bookings') }}
+                    </x-responsive-nav-link>
+                    <x-responsive-nav-link
+                        :href="route('front-desk.rooms')"
+                       :active="request()->routeIs('front-desk.rooms')">
+                        {{ __('Rooms') }}
+                    </x-responsive-nav-link>
+                @endif
+
+                @if(auth()->user()->hasRole(['Cashier', 'Receptionist']))
+                    <x-responsive-nav-link
+                        :href="route('front-desk.billings')"
+                        :active="request()->routeIs('front-desk.billings')">
+                        {{ __('Billings') }}
+                    </x-responsive-nav-link>
+                @endif
+
+        </div>
 
         <!-- Responsive Settings Options -->
         <div class="pt-4 pb-1 border-t border-gray-200">
