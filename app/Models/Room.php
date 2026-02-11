@@ -44,12 +44,12 @@ class Room extends Model
         return $this->belongsTo(Hotel::class, 'hotel_id');
     }
 
-    public function priceChanged(): HasMany
+    public function priceChangeLogs(): HasMany
     {
         return $this->hasMany(RoomPriceChangeLog::class, 'for_room');
     }
 
-    public function StatusChanged(): HasMany
+    public function statusChangeLogs(): HasMany
     {
         return $this->hasMany(RoomStatusChangeLog::class, 'for_room');
     }

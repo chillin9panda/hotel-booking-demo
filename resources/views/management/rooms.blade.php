@@ -38,7 +38,7 @@
                     </thead>
                     <tbody class="divide-y divide-gray-100">
                         @forelse($rooms as $index => $room)
-                            <tr onclick="window.location='{{ route('management.room.show', ['id' => $room->id]) }}'"
+                            <tr onclick="window.location='{{ route('management.room-details', ['id' => $room->id]) }}'"
                                 class="group cursor-pointer hover:bg-indigo-50/30 transition-all">
                                 <td class="px-6 py-4 text-sm text-gray-400">
                                     {{ $rooms->firstItem() + $index }}

@@ -76,4 +76,22 @@ class RoomController extends Controller
             return back()->withInput()->with('error', 'Something went wrong while saving the room.');
         }
     }
+
+    public function show(Request $request)
+    {
+        $roomId = $request->query('id');
+
+        $room = Room::with([
+            'roomType',
+            'priceChangeLogs' => fn($q) => $q->latest(),
+            'statusChangeLogs' => fn($q) => $q->latest()
+        ])
+            ->where('hotel_id', Auth::user()->hotel_id)
+            ->findOrFail($roomId);
+
+        return view('management.room-details', [
+            'room' => $room,
+            'roomStatuses' => RoomStatus::cases()
+        ]);
+    }
 }

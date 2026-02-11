@@ -70,14 +70,19 @@ Route::middleware('auth')->group(function () {
         Route::get('/rooms/create', [RoomController::class, 'create'])
             ->name('management.rooms-create');
         Route::get('/room', [RoomController::class, 'show'])
-            ->name('management.room.show');
+            ->name('management.room-details');
         Route::post('/rooms', [RoomController::class, 'store'])
             ->name('management.rooms.store');
+        Route::post('/rooms/{room}/update-price', [RoomController::class, 'updatePrice'])
+            ->name('management.rooms.update-price');
+        Route::post('/rooms/{room}/update-status', [RoomController::class, 'updateStatus'])
+            ->name('management.rooms.update-status');
 
         //Room type
         Route::post('/room-types', [RoomTypeController::class, 'storeType'])
             ->name('management.room-types.store');
     });
+
 
     // Administration - ONLY Admin Role
     Route::middleware('role:Admin')->prefix('administration')->group(function () {
