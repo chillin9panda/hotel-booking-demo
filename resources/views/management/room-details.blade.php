@@ -159,7 +159,7 @@
             <div x-show="showPriceModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/60 backdrop-blur-sm">
                 <div @click.away="showPriceModal = false" class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-8">
                     <h3 class="text-xl font-bold text-gray-900 mb-6">Update Price</h3>
-                    <form action="{{ route('management.rooms.update-price', $room->id) }}" method="POST">
+                    <form action="{{ route('management.rooms.update-price', $room) }}" method="POST">
                         @csrf
                         <div class="space-y-4">
                             <div>
@@ -188,12 +188,18 @@
             <div x-show="showStatusModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/60 backdrop-blur-sm">
                 <div @click.away="showStatusModal = false" class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-8">
                     <h3 class="text-xl font-bold text-gray-900 mb-6">Update Status</h3>
-                    <form action="{{ route('management.rooms.update-status', $room->id) }}" method="POST">
+                    <form action="{{ route('management.rooms.update-status', $room) }}" method="POST">
                         @csrf
                         <div class="space-y-4">
                             <div>
-                                <label class="text-[10px] font-bold text-gray-400 uppercase">Current Status</label>
-                                <div class="px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-500 font-bold uppercase">{{ $room->status->value }}</div>
+                                <label class="text-[10px] font-bold text-gray-400 uppercase">
+                                    Current Status
+                                </label>
+                                <div
+                                    class=
+                                    "px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-500 font-bold uppercase">
+                                    {{ $room->status->value }}
+                                </div>
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-gray-400 uppercase">New Status</label>

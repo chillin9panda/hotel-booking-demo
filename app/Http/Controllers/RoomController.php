@@ -95,4 +95,64 @@ class RoomController extends Controller
 
         return view('management.room-details', compact('room', 'statuses'));
     }
+
+    public function updateStatus(Request $request, Room $room)
+    {
+        $request->validate([
+            'status' => 'required|string',
+            'reason' => 'required|string|max:255'
+        ]);
+
+        $oldRoomStatus = $room->status;
+
+        try {
+            DB::transaction(function () use ($room, $oldRoomStatus, $request) {
+                $room->update([
+                    'status' => $request->status
+                ]);
+
+                RoomStatusChangeLogController::store(
+                    $room,
+                    $oldRoomStatus,
+                    $request->status,
+                    $request->reason
+                );
+            });
+
+            return back()->with('success', 'Room status updated and change logged.');
+        } catch (\Exception $e) {
+            return back()->withErrors([
+                'error' => 'Error: Room update failed. History log could not be generated.'
+            ]);
+        }
+    }
+
+    public function updatePrice(Request $request, Room $room)
+    {
+        $request->validate([
+            'price' => 'required|numeric|min:0',
+            'reason' => 'required|string|max:255'
+        ]);
+
+        $oldRoomPrice = $room->price;
+
+        try {
+            DB::transaction(function () use ($room, $oldRoomPrice, $request) {
+                $room->update(['price' => $request->price]);
+
+                RoomPriceChangeLogController::store(
+                    $room,
+                    $oldRoomPrice,
+                    $request->price,
+                    $request->reason
+                );
+            });
+
+            return back()->with('success', 'New price set: ' . $request->price . ' ETB');
+        } catch (\Exception $e) {
+            return back()->withErrors([
+                'error' => 'Error: Room price update failed. History log could not be generated.'
+            ]);
+        }
+    }
 }
