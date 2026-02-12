@@ -155,4 +155,26 @@ class RoomController extends Controller
             ]);
         }
     }
+
+    public function frontDeskIndex(Request $request)
+    {
+        $user = Auth::user();
+
+        $query = Room::where('hotel_id', $user->hotel_id)
+            ->with(['roomType']);
+
+        if ($request->filled('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+
+        $rooms = $query->latest()->paginate(15);
+
+        $statuses = RoomStatus::cases();
+
+        return view('front-desk.rooms', compact('rooms', 'statuses'));
+    }
 }

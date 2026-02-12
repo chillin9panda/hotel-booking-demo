@@ -60,9 +60,8 @@ Route::middleware('auth')->group(function () {
         })->name('front-desk.bookings');
 
         // Rooms
-        Route::get('/rooms', function () {
-            return view('front-desk.rooms');
-        })->name('front-desk.rooms');
+        Route::get('/rooms', [RoomController::class, 'frontDeskIndex'])
+            ->name('front-desk.rooms');
 
         // Bookings
         Route::get('/billings', function () {
