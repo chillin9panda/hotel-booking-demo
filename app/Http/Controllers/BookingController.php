@@ -2,11 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\BillingStatus;
+use App\Enums\BookingStatus;
+use App\Enums\RoomStatus;
 use App\Models\Booking;
+use App\Models\BookingBilling;
 use App\Models\Guest;
 use App\Models\Room;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class BookingController extends Controller
 {
@@ -67,8 +73,56 @@ class BookingController extends Controller
         $validated['hotel_id'] = Auth::user()->hotel_id;
         $validated['created_by'] = Auth::id();
 
-        Booking::create($validated);
+        $room = Room::FindOrFail($validated['room_id']);
+        $fromStatus = $room->status_id;
+        $toStatus = '';
+        if ($validated['status'] === BookingStatus::RESERVED->value) {
+            $toStatus = RoomStatus::RESERVED->value;
+        }
 
-        return redirect()->route('front-desk.bookings')->with('success', 'Booking created!');
+        if ($validated['status'] === BookingStatus::CHECKED_IN->value) {
+            $toStatus = RoomStatus::BOOKED->value;
+        }
+
+
+        try {
+            DB::transaction(function () use ($validated) {
+
+                $booking = Booking::create($validated);
+
+                self::addBookingBilling($booking, "New Booking Creation!");
+            });
+
+            $room->update([
+                'status' => $toStatus,
+            ]);
+
+            RoomStatusChangeLogController::store($room, $fromStatus, $toStatus, "New Booking Creation");
+
+            return redirect()->route('front-desk.bookings')->with('success', 'Booking created!');
+        } catch (\Exception $e) {
+            Log::error("Booking Creation Failed" . $e->getMessage());
+            return back()->withInput()
+                ->with('error', 'Something went wrong while trying to create a booking.');
+        }
+    }
+
+    private static function addBookingBilling(Booking $booking, $reason)
+    {
+        $roomPrice = $booking->room->price;
+        $daysStayed = abs($booking->check_in_date->diffInDays($booking->check_out_date));
+        $daysStayed = $daysStayed < 1 ? 1 : $daysStayed;
+        $totalAmount = $roomPrice * $daysStayed;
+
+        BookingBilling::create([
+            'reason' => $reason,
+            'booking' => $booking->id,
+            'total_amount' => $totalAmount,
+            'pending_amount' => $totalAmount,
+            'paid_amount' => 0,
+            'status' => 'Pending',
+            'added_by' => Auth::id(),
+            'hotel_id' => $booking->hotel_id
+        ]);
     }
 }

@@ -50,6 +50,12 @@ class Booking extends Model
         return $this->hasMany(RoomSwapRecord::class, 'booking');
     }
 
+    // Room
+    public function room(): BelongsTo
+    {
+        return $this->belongsTo(Room::class, 'room_id');
+    }
+
     // Booking billing
     public function bookingBilling(): HasMany
     {
