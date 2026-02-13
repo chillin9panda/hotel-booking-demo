@@ -6,20 +6,31 @@
 
                 <form action="{{ route('front-desk.booking-store') }}" method="POST" class="space-y-6">
                     @csrf
+{{-- Guest Selection --}}
+<div class="mb-4">
+    <div class="flex justify-between items-center mb-1">
+        <label class="block text-sm font-bold text-gray-700">Select Guest <span class="text-red-500">*</span></label>
+        <button type="button" @click="openModal = true" class="text-indigo-600 text-[11px] font-black uppercase hover:underline">+ Add New Guest</button>
+    </div>
 
-                    {{-- Guest Selection --}}
-                    <div>
-                        <div class="flex justify-between items-center mb-1">
-                            <label class="block text-sm font-bold text-gray-700">Select Guest <span class="text-red-500">*</span></label>
-                            <button type="button" @click="openModal = true" class="text-indigo-600 text-xs font-bold hover:underline">+ Add New Guest</button>
-                        </div>
-                        <select name="guest_id" required class="w-full rounded-xl border-gray-300 shadow-sm focus:ring-indigo-500">
-                            <option value="">Search for a guest...</option>
-                            @foreach($guests as $guest)
-                                <option value="{{ $guest->id }}">{{ $guest->first_name }} {{ $guest->last_name }} ({{ $guest->phone_number }})</option>
-                            @endforeach
-                        </select>
-                    </div>
+    <div wire:ignore>
+        <select x-init="new TomSelect($el, {
+                    create: false,
+                    placeholder: 'Search guest name or phone...',
+                    controlInput: '<input class=\'focus:ring-0 border-none\'>'
+                })"
+                name="guest_id"
+                class="w-full rounded-xl" required>
+            <option value=""></option>
+            @foreach($guests as $guest)
+                <option value="{{ $guest->id }}">
+                    {{ $guest->first_name }} {{ $guest->last_name }} ({{ $guest->phone_number }})
+                </option>
+            @endforeach
+        </select>
+    </div>
+</div>
+
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {{-- Check In --}}
@@ -37,17 +48,29 @@
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        {{-- Room Selection --}}
-                        <div>
-                            <label class="block text-sm font-bold text-gray-700 mb-1">Available Rooms</label>
-                            <select name="room_id" required class="w-full rounded-xl border-gray-300 shadow-sm">
-                                <option value="">Select a room...</option>
-                                @foreach($rooms as $room)
-                                    <option value="{{ $room->id }}">{{ $room->name }} - {{ $room->roomType->name }} ({{ number_format($room->price) }} ETB)</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        {{-- Status --}}
+
+
+{{-- Room Selection --}}
+<div class="mb-4">
+    <label class="block text-sm font-bold text-gray-700 mb-1">Select Room <span class="text-red-500">*</span></label>
+    <div wire:ignore>
+        <select x-init="new TomSelect($el, {
+                    create: false,
+                    placeholder: 'Search room number or type...'
+                })"
+                name="room_id"
+                class="w-full rounded-xl" required>
+            <option value=""></option>
+            @foreach($rooms as $room)
+                <option value="{{ $room->id }}">
+                    {{ $room->name }} - {{ $room->roomType->name }} ({{ number_format($room->price) }} ETB)
+                </option>
+            @endforeach
+        </select>
+    </div>
+</div>
+
+                       {{-- Status --}}
                         <div>
                             <label class="block text-sm font-bold text-gray-700 mb-1">Initial Status</label>
                             <select name="status" required class="w-full rounded-xl border-gray-300 shadow-sm">

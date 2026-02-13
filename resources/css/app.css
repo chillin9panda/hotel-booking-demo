@@ -2,15 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Make Tom Select match your Tailwind rounded-xl and focus rings */
-.ts-control {
-    @apply border-gray-300 rounded-xl px-4 py-3 text-sm transition-all !important;
+.ts-dropdown .option {
+    @apply py-3 px-4 text-base !important;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+}
+
+.ts-control .item {
+    @apply py-1 text-base !important;
+}
+
+/* Optional: Add a separator for better visual distinction on small screens */
+.ts-dropdown .option:not(:last-child) {
+    @apply border-b border-gray-50;
+}
+
+.ts-wrapper .ts-control {
+    @apply rounded-xl border-gray-300 shadow-sm transition-all py-2 px-3 text-sm;
 }
 
 .ts-wrapper.focus .ts-control {
-    @apply ring-2 ring-indigo-500 border-indigo-500 !important;
+    @apply ring-2 ring-indigo-500/20 border-indigo-500 outline-none;
 }
 
 .ts-dropdown {
-    @apply rounded-xl shadow-lg border-gray-200 !important;
+    @apply rounded-xl border-gray-100 shadow-xl mt-1 overflow-hidden;
+}
+
+.ts-dropdown .active {
+    @apply bg-indigo-50 text-indigo-700;
 }
