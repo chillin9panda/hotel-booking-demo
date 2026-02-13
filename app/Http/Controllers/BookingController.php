@@ -21,6 +21,10 @@ class BookingController extends Controller
         $query = Booking::where('hotel_id', $hotelId)
             ->with(['guest']);
 
+        if ($request->filled('status_filter')) {
+            $query->where('status', $request->status_filter);
+        }
+
         if ($request->filled('search')) {
             $search = $request->search;
             $query->whereHas('guest', function ($q) use ($search) {
