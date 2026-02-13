@@ -55,4 +55,10 @@ class Booking extends Model
     {
         return $this->hasMany(BookingBilling::class, 'booking');
     }
+
+    // Guest
+    public function guest(): BelongsTo
+    {
+        return $this->belongsTo(Guest::class, 'guest_id');
+    }
 }

@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GuestController;
 use App\Http\Controllers\HotelController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RoomController;
@@ -55,15 +57,24 @@ Route::middleware('auth')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'frontDesk'])->name('front-desk.dashboard');
 
         // Bookings
-        Route::get('/bookings', function () {
-            return view('front-desk.bookings');
-        })->name('front-desk.bookings');
+        Route::get('/bookings', [BookingController::class, 'frontDeskIndex'])
+            ->name('front-desk.bookings');
+        Route::get('/booking/create', [BookingController::class, 'create'])
+            ->name('front-desk.booking-create');
+        Route::get('/guest', [GuestController::class, 'show'])
+            ->name('guest.show');
+        Route::post('/booking/store', [BookingController::class, 'store'])
+            ->name('front-desk.booking-store');
+
+        // Guest
+        Route::post('/guest/store', [GuestController::class, 'store'])
+            ->name('front-desk.guest.store');
 
         // Rooms
         Route::get('/rooms', [RoomController::class, 'frontDeskIndex'])
             ->name('front-desk.rooms');
 
-        // Bookings
+        // Billings
         Route::get('/billings', function () {
             return view('front-desk.billings');
         })->name('front-desk.billings');
