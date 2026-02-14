@@ -5,7 +5,7 @@
             <div class="flex">
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
-                    <a href="{{ route('system.dashboard') }}">
+                    <!-- <a href="{{ route('system.dashboard') }}"> -->
                         <x-application-logo class="block h-9 w-auto fill-current text-gray-800" />
                     </a>
                 </div>
@@ -61,6 +61,11 @@
                         :href="route('front-desk.rooms')"
                         :active="request()->routeIs('front-desk.rooms')">
                         {{ __('Rooms') }}
+                    </x-nav-link>
+                    <x-nav-link
+                        :href="route('front-desk.guests')"
+                        :active="request()->routeIs('front-desk.guests')">
+                        {{ __('Guests') }}
                     </x-nav-link>
                 @endif
 

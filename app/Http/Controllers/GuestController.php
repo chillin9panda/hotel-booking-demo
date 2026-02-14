@@ -9,6 +9,26 @@ use Illuminate\Support\Facades\Auth;
 
 class GuestController extends Controller
 {
+    public function index(Request $request)
+    {
+        $query = Guest::where('hotel_id', Auth::user()->hotel_id);
+
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('first_name', 'like', "%{$search}%")
+                    ->orWhere('last_name', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%")
+                    ->orWhere('phone_number', 'like', "%{$search}%")
+                    ->orWhere('id_number', 'like', "%{$search}%");
+            });
+        }
+
+        $guests = $query->latest()->paginate(10)->withQueryString();
+
+        return view('front-desk.guests', compact('guests'));
+    }
+
     public function store(Request $request)
     {
         $request->validate([
@@ -44,5 +64,15 @@ class GuestController extends Controller
         }
 
         return back()->with('success', 'Guest Added');
+    }
+
+    public function show(Request $request)
+    {
+        $guest = Guest::with(['addedBy', 'documents'])
+            ->where('hotel_id', Auth::user()->hotel_id)
+            ->where('id', $request->id)
+            ->firstOrFail();
+
+        return view('front-desk.guest-details', compact('guest'));
     }
 }

@@ -67,8 +67,12 @@ Route::middleware('auth')->group(function () {
             ->name('front-desk.booking-store');
 
         // Guest
+        Route::get('/guests', [GuestController::class, 'index'])
+            ->name('front-desk.guests');
         Route::post('/guest/store', [GuestController::class, 'store'])
             ->name('front-desk.guest.store');
+        Route::get('/guest', [GuestController::class, 'show'])
+            ->name('front-desk.guest-details');
 
         // Rooms
         Route::get('/rooms', [RoomController::class, 'frontDeskIndex'])
