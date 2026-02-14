@@ -37,7 +37,7 @@ class BookingBilling extends Model
         return $this->belongsTo(User::class, 'added_by');
     }
 
-    public function booking(): BelongsTo
+    public function bookingData(): BelongsTo
     {
         return $this->belongsTo(Booking::class, 'booking');
     }
