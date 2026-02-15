@@ -13,10 +13,9 @@ class BookingPayment extends Model
         'method',
         'amount',
         'account',  // fk
-        'is_complete',
         'transaction_id',
         'added_by',  // fk
-        'hotel_id'
+        'hotel_id' // fk
     ];
 
     protected function casts(): array
@@ -24,7 +23,6 @@ class BookingPayment extends Model
         return [
             'method' => PaymentMethod::class,
             'amount' => 'double',
-            'is_complete' => 'boolean',
             'created_at' => 'datetime',
             'updated_at' => 'datetime',
         ];

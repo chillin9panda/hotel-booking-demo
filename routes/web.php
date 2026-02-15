@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\BookingBillingsController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\BookingPaymentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GuestController;
 use App\Http\Controllers\HotelController;
@@ -82,8 +83,10 @@ Route::middleware('auth')->group(function () {
         // Billings
         Route::get('/billings', [BookingBillingsController::class, 'index'])
             ->name('front-desk.billings');
-        Route::get('/billing', [BookingBillingsController::class, 'show'])
+        Route::get('/billing', [BookingPaymentController::class, 'show'])
             ->name('front-desk.billing-details');
+        Route::post('/payment/store', [BookingPaymentController::class, 'storePayment'])
+            ->name('front-desk.payment.store');
     });
 
     //  Management - ONLY Managers

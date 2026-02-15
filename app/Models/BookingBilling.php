@@ -50,6 +50,6 @@ class BookingBilling extends Model
     // Booking payment
     public function bookingPayment(): HasMany
     {
-        return $this->hasMany(BookingPayment::class, 'booking');
+        return $this->hasMany(BookingPayment::class, 'billing');
     }
 }

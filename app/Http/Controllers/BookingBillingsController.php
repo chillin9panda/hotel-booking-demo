@@ -42,13 +42,4 @@ class BookingBillingsController extends Controller
 
         return view('front-desk.billings', compact('billings'));
     }
-
-    public function show(Request $request)
-    {
-        $billing = BookingBilling::with(['bookingData.guest', 'bookingData.room', 'addedBy', 'bookingPayment'])
-            ->where('hotel_id', Auth::user()->hotel_id)
-            ->findOrFail($request->id);
-
-        return view('front-desk.billing-details', compact('billing'));
-    }
 }
