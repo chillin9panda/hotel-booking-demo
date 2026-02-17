@@ -3,6 +3,7 @@
 use App\Http\Controllers\BookingBillingsController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\BookingPaymentController;
+use App\Http\Controllers\CEOController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GuestController;
 use App\Http\Controllers\HotelController;
@@ -129,7 +130,9 @@ Route::middleware('auth')->group(function () {
 
     // CEO - ONLY CEO
     Route::middleware('role:CEO')->prefix('ceo')->group(function () {
-        Route::get('/dashboard', [DashboardController::class, 'ceo'])->name('ceo.dashboard');
+        Route::get('/dashboard', [CEOController::class, 'index'])->name('ceo.dashboard');
+        Route::post('/report/export', [CEOController::class, 'exportReport'])
+            ->name('ceo.report.export');
     });
 
     // 6. Role Selection (No role middleware needed as it's the gateway)
